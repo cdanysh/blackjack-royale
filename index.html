@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blackjack Royale</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ===== Auth overlay ===== -->
+  <div id="auth-overlay" class="overlay">
+    <div class="auth-card">
+      <h1 class="logo">🃏 Blackjack Royale</h1>
+      <p class="tagline">Sign in to climb the global leaderboard</p>
+
+      <div class="auth-tabs">
+        <button id="tab-login" class="auth-tab active" type="button">Log in</button>
+        <button id="tab-signup" class="auth-tab" type="button">Sign up</button>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <input id="login-username" type="text" placeholder="Username" autocomplete="username" required />
+        <input id="login-password" type="password" placeholder="Password" autocomplete="current-password" required />
+        <button class="auth-submit" type="submit">Enter the table</button>
+      </form>
+
+      <form id="signup-form" class="auth-form hidden">
+        <input id="signup-username" type="text" placeholder="Choose a username (min 3)" autocomplete="username" required />
+        <input id="signup-password" type="password" placeholder="Choose a password (min 6)" autocomplete="new-password" required />
+        <button class="auth-submit" type="submit">Create account &amp; play</button>
+      </form>
+
+      <p id="auth-error" class="auth-error"></p>
+    </div>
+  </div>
+
+  <!-- ===== Main app ===== -->
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <div class="brand">🃏 Blackjack Royale</div>
+      <div class="stats">
+        <div class="stat"><span class="stat-label">Player</span><span id="username-display" class="stat-value">—</span></div>
+        <div class="stat"><span class="stat-label">Balance</span><span id="balance-display" class="stat-value money">$0</span></div>
+        <div class="stat"><span class="stat-label">Best</span><span id="highest-display" class="stat-value gold">$0</span></div>
+        <button id="logout-btn" class="logout" type="button">Log out</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="table-area">
+        <div class="felt">
+          <div class="hand-block">
+            <div class="hand-header"><span>Dealer</span><span id="dealer-score" class="score"></span></div>
+            <div id="dealer-cards" class="cards"></div>
+          </div>
+
+          <div id="message" class="message">Welcome!</div>
+
+          <div class="hand-block">
+            <div class="hand-header"><span>You</span><span id="player-score" class="score"></span></div>
+            <div id="player-cards" class="cards"></div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="bet-row">
+            <span class="bet-label">Bet</span>
+            <span id="bet-display" class="bet-amount">$0</span>
+            <button id="clear-bet-btn" class="btn ghost" type="button">Clear</button>
+          </div>
+          <div id="chip-rack" class="chip-rack"></div>
+          <div class="action-row">
+            <button id="deal-btn" class="btn primary" type="button">Deal</button>
+            <button id="hit-btn" class="btn" type="button">Hit</button>
+            <button id="stand-btn" class="btn" type="button">Stand</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <h2 class="lb-title">🏆 Global Leaderboard</h2>
+        <ul id="leaderboard-list" class="leaderboard"></ul>
+      </aside>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
